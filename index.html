@@ -43,12 +43,16 @@ a{color:inherit}
 .logo img{height:100%;display:block}
 .nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600}
 .nav a{text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--ink)}
+.nav .home{color:var(--blue);padding-left:22px;border-left:1px solid var(--line)}
+.mhome{display:none;font-size:13px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}
+@media(max-width:900px){.mhome{display:inline}}
 .top .btn{min-height:42px;padding:0 18px;font-size:14px}
-@media(max-width:900px){.nav{display:none}.top .btn{margin-left:auto}}
+@media(max-width:900px){.nav{display:none}.mhome{margin-left:auto}.top .wrap{gap:14px}}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="https://www.gkm.do" aria-label="GKM Diseños y Construcciones"><img src="logo-gkm.png" alt="GKM Diseños & Construcciones"></a>
-<nav class="nav"><a href="#como">Cómo funciona</a><a href="#demo">Demostración</a><a href="#kit">Qué incluye</a><a href="#faq">Preguntas</a></nav>
+<nav class="nav"><a href="#como">Cómo funciona</a><a href="#demo">Demostración</a><a href="#kit">Qué incluye</a><a href="#faq">Preguntas</a><a class="home" href="https://www.gkm.do">← Volver a gkm.do</a></nav>
+<a class="mhome" href="https://www.gkm.do">← gkm.do</a>
 <a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
 </div></header>
 
@@ -357,6 +361,7 @@ footer{padding:36px 0 96px;font-size:14px;color:var(--mute);border-top:1px solid
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 footer img{height:44px;display:block}
 footer a{text-decoration:none}
+.back{font-weight:700;color:var(--blue)}
 .legal{flex-basis:100%;font-size:12px;opacity:.8}
 .float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);animation:pulse 2.4s infinite}
 .float svg{width:32px;height:32px}
@@ -367,6 +372,7 @@ footer a{text-decoration:none}
 <span>GKM Diseños & Construcciones · Santo Domingo</span>
 <span class="legal">Esta página usa cookies de medición para mejorar nuestros anuncios.</span>
 <span><a href="tel:+18097989898">809-798-9898</a> · <a class="mail" href="#">correo</a> · <a href="https://www.gkm.do">www.gkm.do</a></span>
+<a class="back" href="https://www.gkm.do">Conoce más de GKM Diseños &amp; Construcciones →</a>
 </div></footer>
 <a class="float wa-link" href="#" aria-label="Escribir a GKM por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></a>
 
