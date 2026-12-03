@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detector de gas GKM</title>
+<meta name="description" content="Detector de gas inteligente GKM: detecta la fuga, suena la alarma, cierra el gas y te avisa al celular. Instalación por GKM en Santo Domingo.">
+<!-- PÍXEL DE META: pegar aquí el código base del píxel antes de publicar -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno y confiable, una marca de construcción que protege la casa.
+   IDEA: una casa clara y tranquila con un sistema azul que vigila: luz que corre por el cable.
+   PICTURE: el kit real (detector + válvula) iluminado, y el sistema funcionando en animación.
+   COLOUR and TYPE: blanco y azul claro, azul GKM #1572e8 como acento, bloques azules en la animación y el cierre, verde solo para WhatsApp; Montserrat.
+   LAYOUT: bandas a todo el ancho, contenido hasta 1180px, se apila bajo 760px. */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f1f6ff;--card:#ffffff;--line:rgba(21,90,200,.14);--ink:#0b1b3f;--mute:#4f6185;--blue:#1572e8;--light:#1572e8;--wa:#1fb859;--red:#ff3b3b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px)}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.lead{color:var(--mute);font-size:17px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 30px -10px rgba(37,211,102,.7)}
+.btn-ghost{border:1.5px solid rgba(21,114,232,.4);color:var(--blue);background:#fff}
+.btn svg{width:22px;height:22px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:block;height:46px;flex:none}
+.logo img{height:100%;display:block}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600}
+.nav a{text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--ink)}
+.top .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:900px){.nav{display:none}.top .btn{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="https://www.gkm.do" aria-label="GKM Diseños y Construcciones"><img src="logo-gkm.png" alt="GKM Diseños & Construcciones"></a>
+<nav class="nav"><a href="#como">Cómo funciona</a><a href="#demo">Demostración</a><a href="#kit">Qué incluye</a><a href="#faq">Preguntas</a></nav>
+<a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol><defs>
+<linearGradient id="brass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset=".5" stop-color="#c99a2e"/><stop offset="1" stop-color="#8a6413"/></linearGradient>
+<linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset="1" stop-color="#c3ccda"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 80% 35%,#d6e8ff 0%,#eef5ff 45%,#fff 80%)}
+.hero:before,.hero:after{content:"";position:absolute;left:-20%;width:140%;height:2px;background:linear-gradient(90deg,transparent,var(--light),transparent);transform:rotate(-22deg);opacity:.25;animation:sweep 9s linear infinite}
+.hero:after{animation-delay:-4.5s;opacity:.18}
+@keyframes sweep{from{top:-10%}to{top:110%}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--light)}
+.hero .lead{margin:20px 0 16px;font-size:18px}
+.zone{display:inline-flex;align-items:center;gap:8px;margin-bottom:26px;padding:6px 14px 6px 10px;border-radius:999px;background:#eaf3ff;color:var(--blue);font-weight:700;font-size:14px}.zone svg{width:18px;height:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.shot{position:relative;aspect-ratio:1/1}
+.disc{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffffff 0%,#dcebff 55%,#c4ddff 100%);box-shadow:inset 0 0 0 1px rgba(21,114,232,.12)}
+.shot img{position:absolute;height:auto;filter:drop-shadow(0 30px 30px rgba(11,50,130,.35))}
+.pd{left:6%;top:12%;width:50%}
+.pv{right:2%;bottom:8%;width:52%}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:#fff;color:var(--ink);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(11,50,130,.45);animation:float 5s ease-in-out infinite}
+.chip i{width:9px;height:9px;border-radius:50%;flex:none}
+.c1{top:8%;left:-4%}.c1 i{background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1s steps(2) infinite}
+.c2{top:46%;right:-4%;animation-delay:-1.6s}.c2 i{background:var(--light)}
+.c3{bottom:8%;left:4%;animation-delay:-3.2s}.c3 i{background:var(--wa)}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:480px){.ctas .btn{width:100%;padding:0 18px}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.shot{max-width:440px;width:100%;margin:0 auto}.c1{left:0}.c2{right:0}}
+</style>
+<section class="hero"><div class="wrap">
+<div>
+<h1>Si hay una fuga de gas, tu casa <em>reacciona sola</em></h1>
+<p class="lead">El detector inteligente de GKM percibe la fuga, hace sonar la alarma, cierra el gas automáticamente y te avisa al celular, aunque no estés en casa.</p>
+<p class="zone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Instalamos en Santo Domingo</p>
+<div class="ctas">
+<a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Pide información por WhatsApp</a>
+<a class="btn btn-ghost" href="#demo">Ver demostración</a>
+</div>
+</div>
+<div class="shot">
+<div class="disc"></div><img class="pd" src="detector-cut.webp" alt="Detector de gas GKM"><img class="pv" src="valvula-cut.webp" alt="Válvula de cierre automático DN15">
+<span class="chip c1"><i></i>Alarma activada</span>
+<span class="chip c2"><i></i>Gas cerrado</span>
+<span class="chip c3"><i></i>Aviso enviado al celular</span>
+</div>
+</div></section>
+
+<style>
+.strip{border-block:1px solid var(--line);background:var(--bg2)}
+.strip ul{list-style:none;margin:0 auto;padding:20px max(5vw,18px);max-width:1180px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.strip li{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;color:var(--mute)}
+.strip svg{width:26px;height:26px;flex:none;color:var(--light)}
+@media(max-width:900px){.strip ul{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.strip ul{grid-template-columns:1fr}}
+</style>
+<div class="strip"><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Instalación por el equipo de GKM</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Cierre automático del gas</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Aviso al celular por WhatsApp, Telegram y correo</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v6"/><circle cx="12" cy="14" r="6"/></svg>Rearme manual, solo tras revisar</li>
+</ul></div>
+
+<style>
+.how{background:#fff}
+.how .head{text-align:center;margin:0 auto 40px}
+.how .head .lead{margin:14px auto 0}
+.stage{background:radial-gradient(ellipse at 70% 30%,#2a86ff 0%,#0f56cc 50%,#0a3d8f 100%);box-shadow:0 30px 60px -30px rgba(11,60,160,.6);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px)}
+.stage svg{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.st{padding:18px;border-radius:18px;border:1px solid var(--line);background:#fff;opacity:.55;transition:all .45s}
+.st b{display:block;font-size:18px;margin-bottom:4px}
+.st span{font-size:14px;color:var(--mute);line-height:1.45;display:block}
+.st.on{opacity:1;border-color:var(--blue);background:#eaf3ff;transform:translateY(-4px);box-shadow:0 14px 26px -16px rgba(21,114,232,.6)}
+[data-k=lbl]{font:700 15px Montserrat,Arial,sans-serif}
+.v-only{display:none!important}
+@media(max-width:600px){.h-only{display:none!important}.v-only{display:block!important;max-width:380px!important}[data-k=lbl]{font-size:17px}}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band how" id="como"><div class="wrap">
+<div class="head"><h2>Así protege tu cocina</h2><p class="lead">Cuatro pasos en segundos, sin que tengas que hacer nada.</p></div>
+<div class="stage">
+<svg class="h-only" viewBox="0 0 760 260" role="img" aria-label="El detector percibe el gas, envía una señal por el cable, la válvula cierra el paso y llega un aviso al celular">
+
+<g data-k="gas" opacity="0"><circle cx="60" cy="160" r="18" fill="#7fd6a0" opacity=".35"/><circle cx="85" cy="140" r="22" fill="#7fd6a0" opacity=".3"/><circle cx="70" cy="115" r="14" fill="#7fd6a0" opacity=".25"/></g>
+<g transform="translate(110,40)">
+<rect width="120" height="160" rx="16" fill="url(#body)"/>
+<rect x="18" y="36" width="84" height="44" rx="8" fill="#1d2433"/>
+<text x="60" y="63" fill="#fff" font-size="10" font-weight="700" text-anchor="middle" font-family="Arial">GAS DETECTOR</text>
+<circle cx="36" cy="24" r="5" fill="#2bd46a"/><circle cx="60" cy="24" r="5" fill="#666"/><circle data-k="led" cx="84" cy="24" r="5" fill="#5a1a1a"/>
+<g fill="#aab3c2"><rect x="20" y="104" width="80" height="4" rx="2"/><rect x="20" y="114" width="80" height="4" rx="2"/><rect x="20" y="124" width="80" height="4" rx="2"/><rect x="20" y="134" width="80" height="4" rx="2"/></g>
+<g data-k="waves" stroke="#ff5a5a" stroke-width="3" fill="none" opacity="0"><path d="M128 60 q10 20 0 40"/><path d="M140 52 q16 28 0 56"/></g>
+</g>
+<path d="M230 120 C300 120 300 190 380 190 L455 190" stroke="#121826" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path data-k="sig" d="M230 120 C300 120 300 190 380 190 L455 190" stroke="#3fa3ff" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="30 400" stroke-dashoffset="30" filter="url(#glow)" opacity="0"/>
+<rect x="400" y="208" width="200" height="22" fill="#9aa6b8"/>
+<rect data-k="flow" x="400" y="214" width="200" height="10" fill="#7fd6a0" opacity=".7"/>
+<g transform="translate(440,110)">
+<rect x="10" y="86" width="100" height="44" rx="6" fill="url(#brass)"/>
+<rect x="22" y="24" width="76" height="66" rx="6" fill="#141922"/>
+<rect x="36" y="38" width="48" height="36" rx="3" fill="#e9edf2"/><text x="60" y="60" font-size="12" font-weight="800" text-anchor="middle" fill="#111" font-family="Arial">DN15</text>
+<rect x="38" y="-6" width="44" height="32" rx="10" fill="rgba(220,235,255,.3)" stroke="#cfe0f5"/>
+<rect data-k="btn" x="48" y="0" width="24" height="14" rx="4" fill="#e3262f"/>
+</g>
+<g transform="translate(640,30)">
+<rect width="100" height="190" rx="16" fill="#0d1424" stroke="#3fa3ff" stroke-opacity=".6" stroke-width="2"/>
+<rect x="8" y="16" width="84" height="160" rx="8" fill="#13203a"/>
+<g data-k="notif" opacity="0"><rect x="12" y="60" width="76" height="70" rx="8" fill="#fff"/><circle cx="24" cy="74" r="7" fill="#25d366"/><text x="34" y="77" font-size="8" font-weight="800" fill="#111" font-family="Arial">GKM</text><text x="18" y="94" font-size="8" font-weight="800" fill="#d11" font-family="Arial">Fuga detectada</text><text x="18" y="107" font-size="7.5" fill="#333" font-family="Arial">Gas cerrado</text><text x="18" y="118" font-size="7.5" fill="#333" font-family="Arial">automáticamente</text></g>
+</g>
+<text data-k="lbl" x="380" y="256" fill="#e6f0ff" text-anchor="middle">Todo en orden</text>
+</svg>
+<svg class="v-only" viewBox="0 0 360 450" role="img" aria-label="El detector percibe el gas, envía una señal a la válvula, que cierra el paso, y llega un aviso al celular">
+<g data-k="gas" opacity="0"><circle cx="28" cy="190" r="16" fill="#7fd6a0" opacity=".35"/><circle cx="52" cy="176" r="20" fill="#7fd6a0" opacity=".3"/><circle cx="30" cy="160" r="12" fill="#7fd6a0" opacity=".25"/></g>
+<g transform="translate(40,24)">
+<rect width="110" height="150" rx="16" fill="url(#body)"/>
+<rect x="16" y="34" width="78" height="42" rx="8" fill="#1d2433"/>
+<text x="55" y="60" fill="#fff" font-size="10" font-weight="700" text-anchor="middle" font-family="Arial">GAS DETECTOR</text>
+<circle cx="33" cy="22" r="5" fill="#2bd46a"/><circle cx="55" cy="22" r="5" fill="#666"/><circle data-k="led" cx="77" cy="22" r="5" fill="#5a1a1a"/>
+<g fill="#aab3c2"><rect x="18" y="98" width="74" height="4" rx="2"/><rect x="18" y="108" width="74" height="4" rx="2"/><rect x="18" y="118" width="74" height="4" rx="2"/></g>
+<g data-k="waves" stroke="#ff5a5a" stroke-width="3" fill="none" opacity="0"><path d="M118 52 q10 20 0 40"/><path d="M130 44 q16 28 0 56"/></g>
+</g>
+<path d="M150 104 C 200 104 190 196 236 196" stroke="#121826" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path data-k="sig" d="M150 104 C 200 104 190 196 236 196" stroke="#3fa3ff" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="30 400" stroke-dashoffset="30" filter="url(#glow)" opacity="0"/>
+<rect x="210" y="208" width="140" height="20" fill="#9aa6b8"/>
+<rect data-k="flow" x="210" y="213" width="140" height="10" fill="#7fd6a0" opacity=".7"/>
+<g transform="translate(222,96)">
+<rect x="8" y="76" width="96" height="40" rx="6" fill="url(#brass)"/>
+<rect x="18" y="20" width="76" height="60" rx="6" fill="#141922"/>
+<rect x="32" y="32" width="48" height="34" rx="3" fill="#e9edf2"/><text x="56" y="53" font-size="12" font-weight="800" text-anchor="middle" fill="#111" font-family="Arial">DN15</text>
+<rect x="34" y="-8" width="44" height="30" rx="10" fill="rgba(220,235,255,.3)" stroke="#cfe0f5"/>
+<rect data-k="btn" x="44" y="-2" width="24" height="14" rx="4" fill="#e3262f"/>
+</g>
+<g transform="translate(110,250)">
+<rect width="140" height="160" rx="18" fill="#0d1424" stroke="#3fa3ff" stroke-opacity=".6" stroke-width="2"/>
+<rect x="10" y="14" width="120" height="146" rx="10" fill="#13203a"/>
+<g data-k="notif" opacity="0"><rect x="18" y="34" width="104" height="80" rx="10" fill="#fff"/><circle cx="34" cy="52" r="8" fill="#25d366"/><text x="48" y="56" font-size="11" font-weight="800" fill="#111" font-family="Arial">GKM</text><text x="28" y="78" font-size="11" font-weight="800" fill="#d11" font-family="Arial">Fuga detectada</text><text x="28" y="96" font-size="10" fill="#333" font-family="Arial">Gas cerrado</text><text x="28" y="108" font-size="10" fill="#333" font-family="Arial">automáticamente</text></g>
+</g>
+<text data-k="lbl" x="180" y="440" fill="#e6f0ff" text-anchor="middle">Todo en orden</text>
+</svg>
+</div>
+<div class="steps">
+<div class="st" id="s0"><b>Detecta</b><span>El sensor, instalado donde están los equipos de gas, percibe la fuga desde el primer momento.</span></div>
+<div class="st" id="s1"><b>Suena</b><span>Se activa la alarma, que sigue sonando mientras haya gas en el ambiente.</span></div>
+<div class="st" id="s2"><b>Cierra</b><span>La válvula en la línea de gas corta el paso al instante. La estufa ya no enciende.</span></div>
+<div class="st" id="s3"><b>Avisa</b><span>Con el servicio de monitoreo, te llega la alerta por WhatsApp, Telegram y correo, aunque estés lejos.</span></div>
+</div>
+</div></section>
+
+<style>
+.demo .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,80px);align-items:center}
+.phone{position:relative;max-width:340px;width:100%;margin:0 auto;border-radius:34px;padding:10px;background:linear-gradient(160deg,#1f3b7a,#0b1b3f);box-shadow:0 40px 70px -30px rgba(11,50,130,.6)}
+.play{position:absolute;inset:10px;border:0;border-radius:26px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font:700 15px Montserrat,Arial,sans-serif;background:linear-gradient(180deg,rgba(5,20,60,.05),rgba(5,20,60,.55))}
+.play svg{width:84px;height:84px;padding:20px 18px 20px 24px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 10px rgba(21,114,232,.3),0 16px 30px -8px rgba(0,0,0,.6)}
+.play span{padding:6px 14px;border-radius:999px;background:rgba(5,20,60,.6)}
+.play:focus-visible{outline:3px solid var(--light)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:#000;object-fit:cover}
+.demo h2{margin-bottom:18px}
+.demo ol{list-style:none;margin:26px 0 30px;padding:0;display:grid;gap:16px}
+.demo li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.demo li b{display:block}
+.demo li span{color:var(--mute);font-size:15px}
+.demo .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#eaf3ff;border:1px solid var(--line);color:var(--light)}
+.demo .ico svg{width:22px;height:22px}
+@media(max-width:760px){.demo .wrap{grid-template-columns:1fr}.demo .txt{order:-1}}
+</style>
+<section class="band demo" id="demo"><div class="wrap">
+<div class="phone"><video id="vid" src="demo.mp4" poster="demo-poster.jpg" playsinline preload="none"></video><button class="play" id="play" type="button" aria-label="Reproducir la demostración"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Ver demostración · 1:17</span></button></div>
+<div class="txt">
+<h2>Míralo funcionar en una cocina real</h2>
+<p class="lead">En esta demostración simulamos una fuga con un encendedor frente al detector. Fíjate en lo rápido que actúa el sistema.</p>
+<ol>
+<li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8a7 7 0 0 0 7 7z"/></svg></span><div><b>Se libera gas cerca del sensor</b><span>El detector lo percibe de inmediato.</span></div></li>
+<li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div><b>Suena la alarma y se cierra la válvula</b><span>Desde que salta la alarma, el gas queda cortado.</span></div></li>
+<li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><div><b>La estufa no enciende</b><span>Para volver a abrir el gas, alguien sube a mano el botón rojo de la válvula, después de revisar qué causó la fuga.</span></div></li>
+</ol>
+<a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Quiero instalarlo en mi casa</a>
+</div>
+</div></section>
+
+<style>
+.kit{background:var(--bg2);border-block:1px solid var(--line)}
+.kit .head{max-width:760px;margin-bottom:40px}
+.kit .head .lead{margin-top:14px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.part{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 40px -28px rgba(11,50,130,.45)}
+.part img{width:100%;height:100%;object-fit:contain;aspect-ratio:1/1;display:block;padding:22px;background:radial-gradient(circle at 50% 45%,#fff,#dcebff)}
+.part div{padding:24px;align-self:center}
+.part h3{font-size:22px;margin-bottom:10px}
+.part p{color:var(--mute);font-size:15px}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.extra{padding:26px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,#dcebff,#fff)}
+.extra h3{font-size:20px;margin-bottom:8px}
+.extra p{color:var(--mute);font-size:15px}
+.price{margin-top:34px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:24px 28px;border-radius:24px;background:var(--blue);color:#fff}
+.price p{font-size:18px;font-weight:600}
+.price p span{display:block;color:#d9e8ff;font-size:15px;font-weight:500}
+@media(max-width:900px){.parts,.extras{grid-template-columns:1fr}}
+@media(max-width:480px){.part{grid-template-columns:1fr}.part img{aspect-ratio:4/3}}
+</style>
+<section class="band kit" id="kit"><div class="wrap">
+<div class="head"><h2>Qué incluye</h2><p class="lead">Todo lo necesario para proteger tu casa o apartamento, instalado y funcionando.</p></div>
+<div class="parts">
+<article class="part"><img src="detector-cut.webp" alt="Detector de gas GKM con luces de encendido, falla y alarma" loading="lazy"><div><h3>Detector de gas</h3><p>Se instala en el área de la estufa y los equipos de gas. Tiene luces de encendido, falla y alarma, y botón de prueba.</p></div></article>
+<article class="part"><img src="valvula-cut.webp" alt="Válvula de cierre automático DN15 con botón rojo de rearme" loading="lazy"><div><h3>Válvula de cierre automático</h3><p>Va en la línea de gas. Cuando recibe la señal del detector, corta el paso. El botón rojo permite rearmarla a mano.</p></div></article>
+</div>
+<div class="extras">
+<div class="extra"><h3>Instalación por GKM</h3><p>Nuestro equipo visita tu casa, instala el detector y la válvula, y deja el sistema probado y funcionando.</p></div>
+<div class="extra"><h3>Monitoreo mensual opcional</h3><p>Es el servicio que envía la alerta del sensor a tu celular por WhatsApp, Telegram y correo. Así te enteras de una fuga aunque no estés en casa.</p></div>
+</div>
+<div class="price"><p>¿Cuánto cuesta?<span>Depende de tu instalación. Escríbenos y te cotizamos sin compromiso.</span></p>
+<a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a></div>
+</div></section>
+
+<style>
+.who h2{margin-bottom:36px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 40px -30px rgba(11,50,130,.45)}
+.card svg{width:40px;height:40px;color:var(--light);margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band who"><div class="wrap">
+<h2>Pensado para quien no puede estar pendiente</h2>
+<div class="cards">
+<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><h3>Familias con niños</h3><p>Una cocina segura aunque estés ocupado con mil cosas a la vez.</p></div>
+<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg><h3>Padres mayores que viven solos</h3><p>Si pasa algo en su casa, el aviso te llega al celular aunque estés lejos.</p></div>
+<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg><h3>Propietarios</h3><p>Casas y apartamentos, también los que se alquilan, protegidos todo el tiempo.</p></div>
+</div>
+</div></section>
+
+<style>
+.about{background:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about img{width:100%;max-width:340px;display:block}
+.about p{color:var(--mute);font-size:17px;margin-top:14px;max-width:62ch}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.about img{max-width:220px}}
+</style>
+<section class="band about" id="gkm"><div class="wrap">
+<img src="logo-gkm.png" alt="GKM Diseños & Construcciones" loading="lazy">
+<div><h2>Respaldado por GKM</h2>
+<p>GKM Diseños & Construcciones es una empresa dominicana dedicada al diseño y la construcción en todas sus vertientes, con base en Santo Domingo.</p>
+<p>Conocemos cómo se instalan y funcionan los equipos de gas en el hogar. Por eso nuestro propio equipo instala el detector y la válvula, prueba el sistema y lo deja funcionando en tu casa.</p></div>
+</div></section>
+
+<style>
+.faq{background:var(--bg2);border-top:1px solid var(--line)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px)}
+.faq .lead{margin-top:14px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:17px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--light);font-size:24px;line-height:1;transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 20px;max-width:62ch}
+@media(max-width:760px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band faq" id="faq"><div class="wrap">
+<div><h2>Preguntas frecuentes</h2><p class="lead">¿Tienes otra duda? Escríbenos por WhatsApp y te respondemos.</p></div>
+<div>
+<details open><summary>¿Qué necesita para funcionar?</summary><p>Electricidad para el detector y la válvula. Para recibir la alerta en el celular, también conexión a internet en la casa y el servicio de monitoreo mensual.</p></details>
+<details><summary>¿Cómo recibo el aviso?</summary><p>Con el servicio de monitoreo mensual, la alerta del sensor te llega por WhatsApp, Telegram y correo electrónico.</p></details>
+<details><summary>¿Dónde instalan?</summary><p>Por ahora instalamos en Santo Domingo.</p></details>
+<details><summary>¿Qué pasa cuando detecta una fuga?</summary><p>Suena la alarma, la válvula cierra el gas y la estufa deja de encender. La alarma sigue sonando mientras el sensor detecte gas en el ambiente.</p></details>
+<details><summary>¿Cómo se vuelve a abrir el gas?</summary><p>Subiendo a mano el botón rojo de la válvula. Está hecho así para que una persona revise primero qué causó la fuga.</p></details>
+<details><summary>¿Quién lo instala?</summary><p>El equipo de GKM. Escríbenos por WhatsApp para coordinar la visita.</p></details>
+<details><summary>¿Cuánto cuesta?</summary><p>Depende de tu instalación. Escríbenos al 809-798-9898 y te cotizamos.</p></details>
+</div>
+</div></section>
+
+<style>
+.final{position:relative;overflow:hidden;text-align:center;color:#fff;background:linear-gradient(120deg,#0a3d8f 0%,var(--blue) 55%,#3fa3ff 100%)}
+.final:before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(-22deg,transparent 0 70px,rgba(255,255,255,.08) 70px 72px);animation:mv 14s linear infinite}
+@keyframes mv{to{transform:translateX(150px)}}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(30px,4.4vw,50px)}
+.final .lead{margin:16px auto 30px;color:#e3eeff}
+.lf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;max-width:760px;margin:0 auto;text-align:left;align-items:end}
+.lf label span{display:block;font-size:13px;font-weight:600;color:#e3eeff;margin-bottom:6px}
+.lf input{width:100%;min-height:52px;border-radius:14px;border:0;padding:0 16px;font:500 16px Montserrat,Arial,sans-serif;color:var(--ink)}
+.lf input:focus-visible{outline:3px solid #9fd0ff;outline-offset:2px}
+.lf input[aria-invalid=true]{box-shadow:0 0 0 3px #ffb3b3}
+.err{min-height:22px;margin-top:10px;color:#fff;font-weight:600;font-size:14px}
+@media(max-width:700px){.lf{grid-template-columns:1fr}.lf .btn{width:100%}}
+.final small{display:block;margin-top:6px;color:#d6e4ff;font-size:14px}
+</style>
+<section class="band final"><div class="wrap">
+<h2>Protege tu hogar hoy</h2>
+<p class="lead">Escribe tu nombre y tu sector y sigue en WhatsApp con tu mensaje listo. GKM te cotiza e instala el sistema en tu casa.</p>
+<form class="lf" id="lf" novalidate>
+<label><span>Tu nombre</span><input id="fn" name="nombre" autocomplete="given-name" required placeholder="Ej.: Ana"></label>
+<label><span>Sector en Santo Domingo</span><input id="fs" name="sector" autocomplete="address-level3" required placeholder="Ej.: Naco"></label>
+<button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Continuar en WhatsApp</button>
+</form>
+<p class="err" id="ferr" aria-live="polite"></p>
+<small>O escribe directo al <a class="wa-link" href="#">809-798-9898</a> · <a class="mail" href="#">correo</a></small>
+</div></section>
+
+<style>
+footer{padding:36px 0 96px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer img{height:44px;display:block}
+footer a{text-decoration:none}
+.legal{flex-basis:100%;font-size:12px;opacity:.8}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);animation:pulse 2.4s infinite}
+.float svg{width:32px;height:32px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+</style>
+<footer><div class="wrap">
+<img src="logo-gkm.png" alt="GKM Diseños & Construcciones">
+<span>GKM Diseños & Construcciones · Santo Domingo</span>
+<span class="legal">Esta página usa cookies de medición para mejorar nuestros anuncios.</span>
+<span><a href="tel:+18097989898">809-798-9898</a> · <a class="mail" href="#">correo</a> · <a href="https://www.gkm.do">www.gkm.do</a></span>
+</div></footer>
+<a class="float wa-link" href="#" aria-label="Escribir a GKM por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></a>
+
+<script>
+{
+const WA='https://wa.me/18097989898?text='+encodeURIComponent('Hola, quiero información del detector de gas inteligente.');
+const track=src=>{try{if(window.fbq)fbq('track','Contact',{content_name:src})}catch(e){}};
+for(const a of document.querySelectorAll('.wa-link')){a.href=WA;a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>track(a.closest('section,header,footer')?.className||'flotante'))}
+const em=['proyectos','gkm.do'].join('@');for(const m of document.querySelectorAll('.mail')){m.textContent=em;m.href='mailto:'+em}
+const f=document.getElementById('lf'),fn=document.getElementById('fn'),fs=document.getElementById('fs'),er=document.getElementById('ferr');
+f.addEventListener('submit',e=>{e.preventDefault();const n=fn.value.trim(),z=fs.value.trim();fn.setAttribute('aria-invalid',!n);fs.setAttribute('aria-invalid',!z);
+if(!n||!z){er.textContent='Escribe tu nombre y tu sector para continuar.';(n?fs:fn).focus();return}
+er.textContent='';track('formulario');try{if(window.fbq)fbq('track','Lead')}catch(_){}
+window.open('https://wa.me/18097989898?text='+encodeURIComponent(`Hola, soy ${n}, de ${z}. Quiero información del detector de gas inteligente.`),'_blank','noopener')});
+const vid=document.getElementById('vid'),pl=document.getElementById('play');
+pl.addEventListener('click',()=>{pl.hidden=true;vid.controls=true;vid.play().catch(()=>{})});
+const A=(k,f)=>document.querySelectorAll('[data-k='+k+']').forEach(f);const S=(k,a,v)=>A(k,e=>e.setAttribute(a,v));const $=id=>document.getElementById(id);
+const L=['Todo en orden','Se detecta la fuga','Suena la alarma','La válvula cierra el gas','Te llega el aviso'];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let blink,timers=[];
+const at=(ms,f)=>timers.push(setTimeout(f,ms));
+function reset(){S('gas','opacity',0);S('led','fill','#5a1a1a');S('waves','opacity',0);
+A('sig',e=>{e.style.transition='none';e.setAttribute('opacity',0);e.setAttribute('stroke-dashoffset',30)});
+S('btn','y',0);A('btn',e=>{if(e.closest('.v-only'))e.setAttribute('y',-2)});S('flow','opacity',.7);S('notif','opacity',0);
+for(let i=0;i<4;i++)$('s'+i).classList.remove('on');A('lbl',e=>e.textContent=L[0])}
+function shut(){A('btn',e=>e.setAttribute('y',e.closest('.v-only')?8:10));S('flow','opacity',0)}
+function finalState(){S('gas','opacity',1);S('led','fill','#ff2b2b');S('waves','opacity',1);shut();S('notif','opacity',1);for(let i=0;i<4;i++)$('s'+i).classList.add('on');A('lbl',e=>e.textContent='Fuga controlada')}
+function run(){timers.forEach(clearTimeout);timers=[];clearInterval(blink);reset();
+at(900,()=>{S('gas','opacity',1);$('s0').classList.add('on');A('lbl',e=>e.textContent=L[1])});
+at(2000,()=>{let on=0;blink=setInterval(()=>{on=!on;S('led','fill',on?'#ff2b2b':'#5a1a1a');S('waves','opacity',on?1:.2)},280);$('s1').classList.add('on');A('lbl',e=>e.textContent=L[2])});
+at(3000,()=>A('sig',e=>{e.setAttribute('opacity',1);e.getBoundingClientRect();e.style.transition='stroke-dashoffset 1.1s linear';e.setAttribute('stroke-dashoffset',-430)}));
+at(4200,()=>{shut();S('sig','opacity',0);$('s2').classList.add('on');A('lbl',e=>e.textContent=L[3])});
+at(5400,()=>{S('notif','opacity',1);$('s3').classList.add('on');A('lbl',e=>e.textContent=L[4])})}
+if(still){finalState()}else{
+let loop=null;
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!loop){run();loop=setInterval(run,9000)}else if(!e.isIntersecting&&loop){clearInterval(loop);loop=null}}},{threshold:.3});
+io.observe(document.querySelector('.stage'))}
+}
+</script>
+</body>
+</html>
