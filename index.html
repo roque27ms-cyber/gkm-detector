@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Detector de gas GKM</title>
-<meta name="description" content="Detector de gas inteligente GKM: detecta la fuga, suena la alarma, cierra el gas y te avisa al celular. Instalación por GKM en Santo Domingo.">
+<meta name="description" content="Detector de gas inteligente GKM: detecta la fuga, suena la alarma, cierra el gas y te avisa al celular. Instalación por GKM en todo el país.">
 <!-- PÍXEL DE META: pegar aquí el código base del píxel antes de publicar -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -92,7 +92,7 @@ a{color:inherit}
 <div>
 <h1>Si hay una fuga de gas, tu casa <em>reacciona sola</em></h1>
 <p class="lead">El detector inteligente de GKM percibe la fuga, hace sonar la alarma, cierra el gas automáticamente y te avisa al celular, aunque no estés en casa.</p>
-<p class="zone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Instalamos en Santo Domingo</p>
+<p class="zone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Instalamos en todo el país</p>
 <div class="ctas">
 <a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Pide información por WhatsApp</a>
 <a class="btn btn-ghost" href="#demo">Ver demostración</a>
@@ -323,7 +323,7 @@ details p{color:var(--mute);padding:0 0 20px;max-width:62ch}
 <details open><summary>¿Qué necesita para funcionar?</summary><p>Electricidad para el detector y la válvula. Para recibir la alerta en el celular, también conexión a internet en la casa y el servicio de monitoreo mensual.</p></details>
 <details><summary>¿Cómo recibo el aviso?</summary><p>Con el servicio de monitoreo mensual, la alerta del sensor te llega por WhatsApp, Telegram o correo electrónico.</p></details>
 <details><summary>¿A cuántas personas les llega la alerta?</summary><p>De forma estándar se configura para avisar a dos personas al mismo tiempo, por ejemplo a ti y a un familiar. Si necesitas que le llegue a alguien más, se puede agregar sujeto a condiciones; pregúntanos por WhatsApp.</p></details>
-<details><summary>¿Dónde instalan?</summary><p>Por ahora instalamos en Santo Domingo.</p></details>
+<details><summary>¿Dónde instalan?</summary><p>Instalamos en cualquier parte del país.</p></details>
 <details><summary>¿Qué pasa cuando detecta una fuga?</summary><p>Suena la alarma, la válvula cierra el gas y la estufa deja de encender. La alarma sigue sonando mientras el sensor detecte gas en el ambiente.</p></details>
 <details><summary>¿Cómo se vuelve a abrir el gas?</summary><p>Subiendo a mano el botón rojo de la válvula. Está hecho así para que una persona revise primero qué causó la fuga.</p></details>
 <details><summary>¿Quién lo instala?</summary><p>El equipo de GKM. Escríbenos por WhatsApp para coordinar la visita.</p></details>
@@ -349,10 +349,10 @@ details p{color:var(--mute);padding:0 0 20px;max-width:62ch}
 </style>
 <section class="band final"><div class="wrap">
 <h2>Protege tu hogar hoy</h2>
-<p class="lead">Escribe tu nombre y tu sector y sigue en WhatsApp con tu mensaje listo. GKM te cotiza e instala el sistema en tu casa.</p>
+<p class="lead">Escribe tu nombre y tu ciudad y sigue en WhatsApp con tu mensaje listo. GKM te cotiza e instala el sistema en tu casa.</p>
 <form class="lf" id="lf" novalidate>
 <label><span>Tu nombre</span><input id="fn" name="nombre" autocomplete="given-name" required placeholder="Ej.: Ana"></label>
-<label><span>Sector en Santo Domingo</span><input id="fs" name="sector" autocomplete="address-level3" required placeholder="Ej.: Naco"></label>
+<label><span>Ciudad o sector</span><input id="fs" name="sector" autocomplete="address-level2" required placeholder="Ej.: Santiago, Los Jardines"></label>
 <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Continuar en WhatsApp</button>
 </form>
 <p class="err" id="ferr" aria-live="polite"></p>
@@ -387,7 +387,7 @@ for(const a of document.querySelectorAll('.wa-link')){a.href=WA;a.target='_blank
 const em=['proyectos','gkm.do'].join('@');for(const m of document.querySelectorAll('.mail')){m.textContent=em;m.href='mailto:'+em}
 const f=document.getElementById('lf'),fn=document.getElementById('fn'),fs=document.getElementById('fs'),er=document.getElementById('ferr');
 f.addEventListener('submit',e=>{e.preventDefault();const n=fn.value.trim(),z=fs.value.trim();fn.setAttribute('aria-invalid',!n);fs.setAttribute('aria-invalid',!z);
-if(!n||!z){er.textContent='Escribe tu nombre y tu sector para continuar.';(n?fs:fn).focus();return}
+if(!n||!z){er.textContent='Escribe tu nombre y tu ciudad o sector para continuar.';(n?fs:fn).focus();return}
 er.textContent='';track('formulario');try{if(window.fbq)fbq('track','Lead')}catch(_){}
 window.open('https://wa.me/18097989898?text='+encodeURIComponent(`Hola, soy ${n}, de ${z}. Quiero información del detector de gas inteligente.`),'_blank','noopener')});
 const vid=document.getElementById('vid'),pl=document.getElementById('play');
