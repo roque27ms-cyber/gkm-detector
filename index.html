@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Detector de gas GKM</title>
 <meta name="description" content="Detector de gas inteligente GKM: detecta la fuga, suena la alarma, cierra el gas y te avisa al celular. Instalación por GKM en todo el país.">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FHG863GD5W"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FHG863GD5W');</script>
 <!-- PÍXEL DE META: pegar aquí el código base del píxel antes de publicar -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -382,13 +385,13 @@ footer a{text-decoration:none}
 <script>
 {
 const WA='https://wa.me/18097989898?text='+encodeURIComponent('Hola, quiero información del detector de gas inteligente.');
-const track=src=>{try{if(window.fbq)fbq('track','Contact',{content_name:src})}catch(e){}};
+const track=src=>{try{if(window.fbq)fbq('track','Contact',{content_name:src})}catch(e){}try{if(window.gtag)gtag('event','clic_whatsapp',{ubicacion:src})}catch(e){}};
 for(const a of document.querySelectorAll('.wa-link')){a.href=WA;a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>track(a.closest('section,header,footer')?.className||'flotante'))}
 const em=['proyectos','gkm.do'].join('@');for(const m of document.querySelectorAll('.mail')){m.textContent=em;m.href='mailto:'+em}
 const f=document.getElementById('lf'),fn=document.getElementById('fn'),fs=document.getElementById('fs'),er=document.getElementById('ferr');
 f.addEventListener('submit',e=>{e.preventDefault();const n=fn.value.trim(),z=fs.value.trim();fn.setAttribute('aria-invalid',!n);fs.setAttribute('aria-invalid',!z);
 if(!n||!z){er.textContent='Escribe tu nombre y tu ciudad o sector para continuar.';(n?fs:fn).focus();return}
-er.textContent='';track('formulario');try{if(window.fbq)fbq('track','Lead')}catch(_){}
+er.textContent='';track('formulario');try{if(window.fbq)fbq('track','Lead')}catch(_){}try{if(window.gtag)gtag('event','generate_lead',{metodo:'formulario'})}catch(_){}
 window.open('https://wa.me/18097989898?text='+encodeURIComponent(`Hola, soy ${n}, de ${z}. Quiero información del detector de gas inteligente.`),'_blank','noopener')});
 const vid=document.getElementById('vid'),pl=document.getElementById('play');
 pl.addEventListener('click',()=>{pl.hidden=true;vid.controls=true;vid.play().catch(()=>{})});
